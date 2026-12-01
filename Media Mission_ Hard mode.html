@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media Mission</title>
+<style>
+:root{--bg:#eef0ff;--ink:#1d1b4b;--card:#fff;--head:#2b1f7a;--accent:#f5b800;--line:#d9dcf5;--soft:#f4f3ff;--good:#15803d;--goodbg:#e7f6ec;--bad:#b91c1c;--badbg:#fdeaea;--mid:#8a5a00;--midbg:#fff3d1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12112b;--ink:#ecebff;--card:#1e1c45;--head:#3b2d9a;--line:#37348a;--soft:#262357;--goodbg:#12301f;--badbg:#3a1618;--midbg:#3b3312;--good:#6ee7a0;--bad:#fca5a5;--mid:#f5d77a}}
+:root[data-theme="dark"]{--bg:#12112b;--ink:#ecebff;--card:#1e1c45;--head:#3b2d9a;--line:#37348a;--soft:#262357;--goodbg:#12301f;--badbg:#3a1618;--midbg:#3b3312;--good:#6ee7a0;--bad:#fca5a5;--mid:#f5d77a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.4;font-size:17px}
+main{max-width:600px;margin:0 auto;padding:16px}
+.top{background:var(--head);color:#fff;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+h1,h2{margin:0 0 8px}
+p{margin:0 0 10px}
+.tag{display:inline-block;background:var(--head);color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;margin-bottom:10px}
+.chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;margin:0 6px 6px 0}
+.btn,.opt,.item{font:inherit;color:var(--ink);cursor:pointer}
+.btn{font-weight:700;background:var(--accent);color:#2b1f7a;border:0;border-radius:14px;padding:14px 22px;margin-top:12px;width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 8px 8px 0}
+.opt.on{border-color:var(--head);background:var(--soft);box-shadow:inset 0 0 0 2px var(--head)}
+.opt:disabled{opacity:.4;text-decoration:line-through}
+.opt:focus-visible,.btn:focus-visible,.item:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ol.clues{margin:0 0 12px;padding-left:22px}
+ol.clues li{padding:6px 0}
+.msg{padding:12px;border-radius:14px;margin:10px 0;font-size:16px}
+.ok{background:var(--goodbg);color:var(--good)}
+.no{background:var(--badbg);color:var(--bad)}
+.mid{background:var(--midbg);color:var(--mid)}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.item.on{border-color:var(--head);background:var(--soft);box-shadow:inset 0 0 0 2px var(--head)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.bk{border-radius:14px;border:2px dashed var(--line);padding:10px;min-height:120px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--card)}
+.bk b{display:block;margin-bottom:6px}
+.bk.s b{color:var(--good)}.bk.l b{color:var(--bad)}.bk.o b{color:var(--mid)}
+.bk small{display:block;padding:3px 0;font-size:14px}
+.big{font-size:54px;font-weight:800;color:var(--head);margin:4px 0}
+@media (prefers-color-scheme:dark){.big{color:var(--accent)}}
+.muted{opacity:.8;font-size:15px}
+.stars{font-size:34px;letter-spacing:4px}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);background-attachment:fixed;min-height:100vh}
+#box{min-height:48vh}
+.steps{display:flex;gap:8px;margin-top:12px}
+.steps span{flex:1;text-align:center;font-size:13px;padding:7px 4px;border-radius:12px;background:var(--card);border:2px solid var(--line);opacity:.7}
+.steps span.now{background:var(--accent);color:#2b1f7a;border-color:var(--accent);opacity:1;font-weight:700}
+.steps span.done{background:var(--goodbg);color:var(--good);border-color:var(--good);opacity:1}
+.tip{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--midbg);color:var(--mid);font-size:15px}
+.ar{margin-top:4px;font-size:15px;opacity:.85}
+.arbtn{margin-top:12px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}
+h3{margin:14px 0 8px}
+.icons{margin:18px 0 8px;text-align:center;font-size:30px;letter-spacing:10px;opacity:.85}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span id="lv">Media Mission</span><span id="sc"></span></div>
+<div class="steps" id="steps"><span>1 Detective</span><span>2 Sorting</span><span>3 Campaign</span></div>
+<button class="arbtn" id="arb">🌐 عربي</button>
+<div class="card" id="box"></div>
+<div class="tip" id="tip"></div>
+<div class="icons" aria-hidden="true">📺 📻 📰 🌐 💬 ✉️</div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function put(h){$("box").innerHTML=h;window.scrollTo(0,0);CUR=NX;NX=null}
+var TIPS={1:"Tip: Read every clue and cross out what does not fit. Fewer clues = more points.",2:"Tip: Ask yourself: does this help the user, or does it cause a problem? Is it even about websites?",3:"Tip: First find the purpose and the audience. Then match the medium."};
+function hud(l){if(l){$("lv").textContent=(PL>1&&l.indexOf("Level ")===0?"P"+Math.min(PI+1,PL)+" · ":"")+l;var n=l.indexOf("Level ")===0?+l.charAt(6):(l==="Finished"?4:0);var sp=$("steps").children;for(var i=0;i<sp.length;i++){sp[i].className=i+1<n?"done":(i+1===n?"now":"")}$("tip").textContent=TIPS[n]||"Tip: Think before you tap. There is a reason for every answer."}$("sc").textContent=G.score+" pts"}
+var G={score:0},best=0;
+try{best=parseInt(localStorage.getItem("missionBestHard"))||0}catch(e){}
+
+var M=["TV","Radio","Newspaper","Website","Social media","Email / direct message"];
+var DET=[
+{a:"TV",c:["I reach many people at the same time.","Many companies pay to put ads on me.","I appeal to sight and hearing.","You cannot answer me directly.","I deliver video + audio."]},
+{a:"Radio",c:["I can be received almost anywhere.","I have no pictures at all.","I appeal to hearing only.","You listen to me, you do not look at me.","I deliver audio only."]},
+{a:"Newspaper",c:["I am one-way.","I can be read without the Internet.","I do not make any sound.","I deliver text + images.","I remain in a printed form."]},
+{a:"Website",c:["I can be updated anytime.","I need the Internet to be opened.","Users can fill in my forms.","I deliver text + images + video + audio.","Users must go and search for me."]},
+{a:"Social media",c:["Users can respond and share.","People can join me from their phones.","I do not work without the Internet.","I deliver text + images + video + audio.","I am highly effective for quick sharing."]},
+{a:"Email / direct message",c:["I am not made for everyone.","I travel through the Internet.","Users can reply to me.","I deliver information directly.","I go to specific people."]}
+];
+var SORT=[
+{s:"A teacher can fix a typo in the text at any time.",a:"S",t:"Information can be updated anytime"},
+{s:"Someone in another country can open the same page.",a:"S",t:"Global access"},
+{s:"Visitors can send feedback through the page.",a:"S",t:"Two-way interaction"},
+{s:"A phone with a browser is all you need.",a:"S",t:"A browser is enough"},
+{s:"One page can combine writing, pictures and clips.",a:"S",t:"Diverse information"},
+{s:"A power cut or no data plan makes it unreachable.",a:"L",t:"Requires an Internet connection"},
+{s:"The same page may look and load differently on two phones.",a:"L",t:"Display and loading speed may differ"},
+{s:"Visitors only see it if they go looking for it.",a:"L",t:"Users must seek it"},
+{s:"Its quality depends on how fast the Internet is.",a:"L",t:"Affected by Internet speed"},
+{s:"It stays in a printed form.",a:"O",t:"Newspaper"},
+{s:"It is one-way and appeals to sight and hearing.",a:"O",t:"TV"},
+{s:"It uses audio only and can be received almost anywhere.",a:"O",t:"Radio"}
+];
+var TR={"TV":"TV reaches many people at the same time, but it is one-way.","Radio":"Radio uses audio only, and it can be received almost anywhere.","Newspaper":"A newspaper is printed and can be read without the Internet.","Website":"A website holds diverse information and can be updated anytime, but it needs the Internet.","Social media":"Social media is highly effective for quick sharing, but it needs the Internet.","Email / direct message":"Email and direct messages go directly to specific people."};
+var SCN=[
+{x:"A school club must tell all students about a sports day tomorrow. Every student has a phone.",p:"Inform many people quickly",au:"Students",r:[-1,-1,-1,1,2,2],w:"Phones make social media and direct messages fast. TV and radio are not made for one school, and a newspaper is too slow."},
+{x:"A hospital wants to give long, detailed instructions for a check-up. The rules change often.",p:"Provide detailed information",au:"Patients",r:[-1,-1,-1,2,1,1],w:"A website holds a lot of information and can be updated anytime. A printed newspaper cannot change after printing."},
+{x:"A new snack brand wants people all over the country to see and hear its ad at the same time.",p:"Inform many people at once",au:"Everyone",r:[2,1,1,-1,2,-1],w:"TV and social media ads reach many people together. Radio has audio only, and a newspaper has no video."},
+{x:"A shop wants to send a discount coupon only to its 200 regular customers.",p:"Deliver information to specific people",au:"200 customers",r:[-1,-1,-1,0,1,2],w:"Email and direct messages go straight to chosen people. TV and radio would reach many people who are not customers."},
+{x:"A village far from the city has no Internet. The mayor must announce a new rule.",p:"Inform people without Internet",au:"Villagers",r:[2,2,2,-1,-1,-1],w:"Websites and social media need the Internet. Radio is received almost anywhere, and newspapers are read without the Internet."},
+{x:"A flood is coming. A town must warn people right now. Many people are outside, in cars or on farms, and many have no smartphones.",p:"Inform many people quickly",au:"Everyone in town",r:[1,2,-1,-1,0,-1],w:"Radio can be received almost anywhere, even without the Internet. A newspaper is too slow, and websites need the Internet."},
+{x:"A university wants students to ask questions and leave comments about a new course. The information must be easy to update.",p:"Two-way interaction",au:"Students",r:[-1,-1,-1,2,2,1],w:"Websites and social media allow two-way interaction. TV, radio and newspapers are one-way."},
+{x:"A museum wants to show a short video and photos of a new exhibit to young people who share things all day.",p:"Spread by word of mouth",au:"Young people",r:[1,-1,-1,1,2,0],w:"Social media carries video + images and is effective for quick sharing. Radio has audio only, and a newspaper has no video."}
+];
+
+var CUR=null,NX=null,AR=false,PL=1,PI=0,SC=[];
+var LB={S:"Website strength",L:"Website limitation",O:"Not about websites"};
+var AC=[
+["أوصل لناس كتير في نفس الوقت.","شركات كتير بتدفع عشان تحط إعلانات عليّ.","بخاطب النظر والسمع.","مينفعش ترد عليّ مباشرة.","بقدّم فيديو + صوت."],
+["ممكن أتسمع تقريبًا في أي مكان.","مفيش فيّ صور خالص.","بخاطب السمع بس.","بتسمعني ومش بتبصّ عليّ.","بقدّم صوت بس."],
+["أنا في اتجاه واحد.","ممكن تقراني من غير إنترنت.","مبطلعش أي صوت.","بقدّم نص + صور.","بفضل في شكل مطبوع."],
+["ممكن أتحدّث في أي وقت.","محتاج إنترنت عشان أتفتح.","المستخدم يقدر يملا الفورم بتاعتي.","بقدّم نص + صور + فيديو + صوت.","المستخدم لازم يدوّر عليّ."],
+["المستخدم يقدر يرد ويشارك.","الناس تقدر تدخل عليّ من موبايلاتها.","مبشتغلش من غير إنترنت.","بقدّم نص + صور + فيديو + صوت.","فعّال جدًا في المشاركة السريعة."],
+["أنا مش معمول للكل.","بسافر عن طريق الإنترنت.","المستخدم يقدر يرد عليّ.","بوصّل المعلومة مباشرة.","بروح لناس معينين."]];
+AC.forEach(function(a,i){DET[i].ca=a});
+var AS=["المدرس يقدر يصلّح غلطة في النص في أي وقت.","حد في بلد تانية يقدر يفتح نفس الصفحة.","الزوار يقدروا يبعتوا رأيهم من خلال الصفحة.","موبايل فيه متصفح هو كل اللي محتاجه.","صفحة واحدة ممكن تجمع كتابة وصور ومقاطع.","قطع الكهربا أو من غير باقة إنترنت يخليه مش متاح.","نفس الصفحة ممكن تظهر وتتحمّل بشكل مختلف على موبايلين.","الزوار مش بيشوفوه إلا لو دوّروا عليه.","جودته بتعتمد على سرعة الإنترنت.","بيفضل في شكل مطبوع.","اتجاه واحد وبيخاطب النظر والسمع.","صوت بس وممكن يتسمع تقريبًا في أي مكان."];
+AS.forEach(function(a,i){SORT[i].sa=a});
+var AX=["نادي في المدرسة لازم يبلّغ كل الطلاب بيوم رياضي بكرة. كل طالب معاه موبايل.","مستشفى عايزة تدي تعليمات طويلة ومفصّلة للكشف. والقواعد بتتغير كتير.","ماركة سناكس جديدة عايزة الناس في البلد كلها تشوف وتسمع إعلانها في نفس الوقت.","محل عايز يبعت كوبون خصم لـ 200 عميل دايمين بس.","قرية بعيدة عن المدينة مفيهاش إنترنت. العمدة لازم يعلن قاعدة جديدة.","فيضان جاي. البلد لازم تحذّر الناس دلوقتي. ناس كتير برّه، في عربيات أو في أراضي زراعية، وناس كتير معاهاش موبايلات ذكية.","جامعة عايزة الطلاب يسألوا ويكتبوا تعليقات عن كورس جديد. والمعلومات لازم يسهل تحديثها.","متحف عايز يعرض فيديو قصير وصور لمعرض جديد لشباب بيشاركوا حاجات طول اليوم."];
+AX.forEach(function(a,i){SCN[i].xa=a});
+function ar(t){return AR&&t?'<div class="ar" dir="rtl" lang="ar">'+t+'</div>':''}
+$("arb").onclick=function(){AR=!AR;$("arb").textContent=AR?"🌐 English only":"🌐 عربي";if(CUR)CUR()};
+function review(){
+var a=[];
+(G.r1||[]).forEach(function(r){a.push(["Level 1",r.q,"Answer: "+r.a])});
+(G.r2||[]).forEach(function(r){a.push(["Level 2",r.q,r.a])});
+(G.r3||[]).forEach(function(r){a.push(["Level 3",r.q,r.a])});
+if(!a.length)return '<div class="msg ok">No mistakes. Perfect run!</div>';
+var h='<h3>Review your mistakes</h3>';
+a.forEach(function(r){h+='<div class="msg mid"><b>'+r[0]+'</b><br>'+r[1]+'<br><b>'+r[2]+'</b></div>'});
+return h}
+function board(){
+if(PL<2)return '';
+var o=SC.map(function(s,i){return{n:"Player "+(i+1),s:s}}).sort(function(a,b){return b.s-a.s});
+var h='<h3>Scoreboard</h3>';
+o.forEach(function(r,i){h+='<div class="msg '+(i===0?'ok':'mid')+'">'+(i===0?"🏆 ":"")+r.n+': '+r.s+' pts</div>'});
+return h}
+function turn(){
+hud();
+put('<h2>Player '+PI+' finished!</h2><div class="big">'+G.score+'</div><p>points</p>'+review()+'<div class="msg ok"><b>Pass the phone to Player '+(PI+1)+'.</b></div><button class="btn" id="nt">Player '+(PI+1)+' is ready</button>');
+$("nt").onclick=function(){G={score:0,max:0};det()}}
+function intro(){
+G={score:0,max:0};hud("Media Mission · Hard");
+put('<h1>Media Mission: Hard mode</h1><p>Harder clues, tricky sentences and real problems with no perfect answer. You must <b>pass each level</b> to continue.</p><p><b>Level 1 · Detective:</b> 5 mysteries. The first clue is vague. Wrong guesses cost points.</p><p><b>Level 2 · Sorting:</b> strength, limitation, or not about websites at all? Mistakes cost points.</p><p><b>Level 3 · Campaign:</b> choose exactly 2 media. Bad choices take points away.</p><p class="muted">Best score: '+best+'</p><p><b>Players (pass the phone):</b></p>'+[1,2,3,4].map(function(n){return '<button class="opt'+(PL===n?' on':'')+'" data-n="'+n+'">'+n+'</button>'}).join("")+'<button class="btn" id="go">Start</button>');
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){PL=+b.getAttribute("data-n");intro()}});
+$("go").onclick=function(){PI=0;SC=[];det()}}
+
+function lvl(name,max,frac,again,next){
+var got=G.score-G.base,need=Math.ceil(max*frac),ok=got>=need;
+put('<h2>'+name+(ok?' complete!':' not passed')+'</h2><div class="big">'+got+'</div><p>out of '+max+' points. You needed '+need+' to pass.</p><div class="msg '+(ok?'ok':'no')+'">'+(ok?'Well done. The next level is harder.':'Not enough points yet. Try again with new questions.')+'</div><button class="btn" id="n">'+(ok?'Continue':'Try this level again')+'</button>');
+$("n").onclick=function(){if(ok)next();else{G.score=G.base;hud();again()}}}
+
+/* LEVEL 1 */
+function det(){G.base=G.score;G.r1=[];G.d=sh(DET).slice(0,5);G.di=0;hud("Level 1 · Detective");dr()}
+function dr(){G.c=1;G.nw=0;G.wr={};G.msg="";dd()}
+function pts(){return Math.max(0,(6-G.c)*4-2*G.nw)}
+function dd(){NX=dd;
+var r=G.d[G.di],h='<span class="tag">Mystery '+(G.di+1)+'/5</span><p><b>Who am I?</b></p><ol class="clues">';
+for(var i=0;i<G.c;i++)h+='<li>'+r.c[i]+ar(r.ca&&r.ca[i])+'</li>';
+h+='</ol>';
+if(G.msg)h+='<div class="msg no">'+G.msg+'</div>';
+M.forEach(function(m){h+='<button class="opt" data-m="'+m+'"'+(G.wr[m]?' disabled':'')+'>'+m+'</button>'});
+h+='<p class="muted">Points now: '+pts()+'. A wrong guess shows a new clue and costs 2 more points.</p>';
+if(G.c<5)h+='<button class="btn alt" id="nx">Show next clue</button>';
+put(h);
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){dg(b.getAttribute("data-m"))}});
+if($("nx"))$("nx").onclick=function(){G.c++;G.msg="";dd()}}
+function dg(m){
+var r=G.d[G.di];
+if(m===r.a){if(G.nw>0)G.r1.push({q:r.c.join(" · "),a:r.a});var p=pts();G.score+=p;hud();
+put('<span class="tag">Mystery '+(G.di+1)+'/5</span><div class="msg ok"><b>It is '+r.a+'!</b> +'+p+' points</div><p>'+TR[r.a]+'</p><button class="btn" id="n">'+(G.di<4?'Next mystery':'See level result')+'</button>');
+$("n").onclick=function(){G.di++;G.di<5?dr():lvl("Level 1",100,.5,det,sortStart)}}
+else{G.wr[m]=1;G.nw++;G.msg="It is not "+m+". "+(G.c<5?"Here is another clue.":"Read the clues again.");if(G.c<5)G.c++;dd()}}
+
+/* LEVEL 2 */
+function sortStart(){G.base=G.score;G.r2=[];G.it=sh(SORT);G.pl={};G.tr={};G.sel=null;G.msg="";G.mk="";hud("Level 2 · Sorting");sd()}
+function sd(){NX=sd;
+var h='<h2>Where does it belong?</h2><p>Tap a card, then tap a box. Some cards are <b>not about websites</b>.</p>';
+G.it.forEach(function(it,i){if(!G.pl[i])h+='<button class="item'+(G.sel===i?' on':'')+'" data-i="'+i+'">'+it.s+ar(it.sa)+'</button>'});
+if(G.msg)h+='<div class="msg '+G.mk+'">'+G.msg+'</div>';
+var B=[["S","s","Website strengths"],["L","l","Website limitations"],["O","o","Not about websites"]];
+h+='<div class="buckets">';
+B.forEach(function(b){h+='<button class="bk '+b[1]+'" data-b="'+b[0]+'"><b>'+b[2]+'</b>';G.it.forEach(function(it,i){if(G.pl[i]&&it.a===b[0])h+='<small>'+it.t+'</small>'});h+='</button>'});
+h+='</div>';
+if(Object.keys(G.pl).length===G.it.length)h+='<button class="btn" id="n">See level result</button>';
+put(h);
+document.querySelectorAll(".item").forEach(function(b){b.onclick=function(){G.sel=parseInt(b.getAttribute("data-i"));G.msg="";sd()}});
+document.querySelectorAll(".bk").forEach(function(b){b.onclick=function(){sb(b.getAttribute("data-b"))}});
+if($("n"))$("n").onclick=function(){lvl("Level 2",120,.6,sortStart,campStart)}}
+function sb(b){
+if(G.sel===null){G.msg="Tap a card first.";G.mk="mid";sd();return}
+var i=G.sel,it=G.it[i];
+if(it.a===b){var p=G.tr[i]?4:10;G.score+=p;hud();G.pl[i]=1;G.sel=null;G.msg="Yes! This is “"+it.t+"”. +"+p+" points";G.mk="ok"}
+else{if(!G.tr[i])G.r2.push({q:it.s,a:LB[it.a]+": "+it.t});G.tr[i]=1;G.score-=2;hud();G.msg="Not in that box. −2 points. Read the sentence again.";G.mk="no"}
+sd()}
+
+/* LEVEL 3 */
+function campStart(){G.base=G.score;G.r3=[];G.s=sh(SCN).slice(0,5);G.si=0;G.cm=0;
+G.s.forEach(function(s){var r=s.r.slice().sort(function(a,b){return b-a});G.cm+=(r[0]+r[1])*5});
+G.max=100+120+G.cm;hud("Level 3 · Campaign");cr()}
+function cr(){G.pk=[];cd()}
+function cd(){NX=cd;
+var s=G.s[G.si],h='<span class="tag">Campaign '+(G.si+1)+'/5</span><p>'+s.x+'</p>'+ar(s.xa)+'<span class="chip">Purpose: '+s.p+'</span><span class="chip">Audience: '+s.au+'</span><p style="margin-top:8px"><b>Choose exactly 2 media.</b> Bad choices take points away.</p>';
+M.forEach(function(m,i){var on=G.pk.indexOf(i)>-1;h+='<button class="opt'+(on?' on':'')+'" data-i="'+i+'" aria-pressed="'+on+'">'+m+'</button>'});
+h+='<button class="btn" id="sub"'+(G.pk.length===2?'':' disabled')+'>Submit plan</button>';
+put(h);
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var i=parseInt(b.getAttribute("data-i")),k=G.pk.indexOf(i);if(k>-1)G.pk.splice(k,1);else{if(G.pk.length>=2)G.pk.shift();G.pk.push(i)}cd()}});
+$("sub").onclick=cf}
+function cf(){
+var s=G.s[G.si],sum=0,h='<span class="tag">Campaign '+(G.si+1)+'/5</span><p><b>Your plan</b></p>';
+G.pk.forEach(function(i){var v=s.r[i];sum+=v;var lb=v===2?["Best choice","ok"]:v===1?["Acceptable","mid"]:v===0?["Weak choice","mid"]:["Poor fit","no"];
+h+='<div class="msg '+lb[1]+'"><b>'+M[i]+': '+lb[0]+' ('+(v*5>0?'+':'')+v*5+')</b><br>'+TR[M[i]]+'</div>'});
+var p=sum*5;G.score+=p;hud();
+var bs=[];s.r.forEach(function(v,i){if(v===2)bs.push(M[i])});var tp=s.r.slice().sort(function(a,b){return b-a});if(sum<tp[0]+tp[1])G.r3.push({q:s.x,a:"Best choices: "+bs.join(", ")});
+h+='<p><b>'+(p>0?'+':'')+p+' points.</b> Best choices: '+bs.join(", ")+'.</p><p class="muted">'+s.w+'</p><button class="btn" id="n">'+(G.si<4?'Next campaign':'See level result')+'</button>';
+put(h);$("n").onclick=function(){G.si++;G.si<5?cr():lvl("Level 3",G.cm,.5,campStart,fin)}}
+
+function fin(){
+if(PL>1){SC.push(G.score);PI++;if(PI<PL){if(G.score>best){best=G.score;try{localStorage.setItem("missionBestHard",best)}catch(e){}}turn();return}}
+var nb=G.score>best;if(nb){best=G.score;try{localStorage.setItem("missionBestHard",best)}catch(e){}}
+var pc=G.score/G.max,st=pc>=.8?3:pc>=.6?2:1,msg=st===3?"Media master!":st===2?"Great thinking!":"You passed all levels!";
+hud("Finished");
+put('<h2>'+msg+'</h2><div class="stars">'+"\u2605".repeat(st)+"\u2606".repeat(3-st)+'</div><div class="big">'+G.score+'</div><p>out of '+G.max+' points'+(nb?' · New best score!':'')+'</p><p class="muted">Best score: '+best+'</p>'+board()+review()+'<button class="btn" id="again">Play again</button>');
+$("again").onclick=intro}
+intro();
+</script>
+</body>
+</html>
